@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Abrir en Chrome</title>
+  <title>Abrir enlace</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -19,14 +19,14 @@
     .card {
       background: #ffffff;
       border-radius: 16px;
-      padding: 32px 24px;
+      padding: 28px 22px;
       max-width: 360px;
       width: 100%;
       text-align: center;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
-    h1 { font-size: 20px; margin-bottom: 12px; color: #1a73e8; }
-    p { font-size: 15px; line-height: 1.5; color: #5f6368; margin-bottom: 24px; }
+    h1 { font-size: 20px; margin-bottom: 10px; color: #202124; }
+    p { font-size: 14px; line-height: 1.5; color: #5f6368; margin-bottom: 22px; }
     .btn {
       display: block;
       width: 100%;
@@ -35,39 +35,56 @@
       text-decoration: none;
       font-size: 16px;
       font-weight: 600;
-      padding: 16px;
+      padding: 15px;
       border-radius: 10px;
       margin-bottom: 12px;
+      border: none;
+      cursor: pointer;
     }
-    .btn-sec {
-      display: block;
-      width: 100%;
+    .btn-copy {
       background-color: #e8f0fe;
       color: #1a73e8;
-      text-decoration: none;
-      font-size: 15px;
+    }
+    #aviso {
+      font-size: 13px;
+      color: #188038;
       font-weight: 600;
-      padding: 14px;
-      border-radius: 10px;
+      margin-top: 10px;
+      display: none;
     }
   </style>
 </head>
 <body>
 
   <div class="card">
-    <h1>Continuar en Chrome</h1>
-    <p>Elige una opción para abrir el sitio:</p>
+    <h1>Continuar a la página</h1>
+    <p>Toca el botón azul para entrar, o copia el enlace para abrirlo directo en Google Chrome.</p>
     
-    <!-- Opción 1: Esquema nativo de Chrome -->
-    <a class="btn" href="googlechrome://navigate?url=https://ejemplo.com">
-      Abrir en Google Chrome
-    </a>
+    <!-- Enlace normal HTTPS (0 errores en cualquier celular) -->
+    <a class="btn" href="https://ejemplo.com">Abrir página</a>
 
-    <!-- Opción 2: Salto directo con target="_blank" -->
-    <a class="btn-sec" href="https://ejemplo.com" target="_blank" rel="noopener noreferrer">
-      Continuar en navegador
-    </a>
+    <!-- Botón para copiar sin usar ventanas emergentes -->
+    <button class="btn btn-copy" onclick="copiar()">Copiar enlace para Chrome</button>
+    
+    <div id="aviso">✓ Enlace copiado. Pégalo en Chrome.</div>
   </div>
+
+  <script>
+    function copiar() {
+      const url = "https://ejemplo.com";
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url);
+      } else {
+        const temp = document.createElement("input");
+        temp.value = url;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      }
+      document.getElementById("aviso").style.display = "block";
+    }
+  </script>
 
 </body>
 </html>
